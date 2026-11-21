@@ -291,23 +291,41 @@
 
   .gallery-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; grid-auto-flow: dense; }
   .art-card{
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: transparent;
+    border: none;
     border-radius: 24px;
-    padding: 14px 14px 18px;
+    padding: 14px 14px 34px;
     cursor: pointer;
     text-align: left;
-    transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease, opacity .3s ease;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
     opacity: 0; transform: translateY(18px);
     position: relative;
   }
   .art-card.in-view{ opacity:1; transform: translateY(0); }
   .art-card.filtered-out{ display:none; }
-  .art-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-soft); border-color: transparent; }
+  .art-card:hover{ transform: translateY(-10px); }
+  .art-card::after{
+    content:"";
+    position:absolute; left:14%; right:14%; bottom:10px; height:26px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.26) 0%, rgba(0,0,0,0) 72%);
+    filter: blur(3px);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s ease;
+    z-index:0;
+  }
+  .art-card:hover::after{ transform: translateY(6px) scale(1.06); opacity:.8; }
   .art-card .mat{
     border-radius: 16px; padding: 14px; background: var(--mat);
+    position: relative; z-index: 1;
+    box-shadow:
+      0 26px 50px -18px rgba(0,0,0,.38),
+      0 10px 22px -10px color-mix(in srgb, var(--accent-c, var(--accent)) 45%, transparent);
     transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease;
     transform-style: preserve-3d;
+  }
+  .art-card:hover .mat{
+    box-shadow:
+      0 34px 64px -16px rgba(0,0,0,.42),
+      0 14px 28px -10px color-mix(in srgb, var(--accent-c, var(--accent)) 55%, transparent);
   }
   .art-card .swatch{
     aspect-ratio: 4/5;
